@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmark Reminder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- 头部：标题和统计 -->
+  <header class="header">
+    <h1 class="title">📚 书签提醒</h1>
+    <div class="stats">
+      <span class="stat-item">
+        <span class="stat-label">总书签：</span>
+        <span class="stat-value" id="totalCount">0</span>
+      </span>
+      <span class="stat-item">
+        <span class="stat-label">未访问：</span>
+        <span class="stat-value" id="unvisitedCount">0</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- 筛选栏 -->
+  <div class="filter-bar">
+    <input
+      type="text"
+      id="searchInput"
+      class="search-input"
+      placeholder="搜索书签..."
+      aria-label="搜索书签"
+    />
+    <select id="sortSelect" class="sort-select" aria-label="排序方式">
+      <option value="days-desc">未访问时间 ↓</option>
+      <option value="days-asc">未访问时间 ↑</option>
+      <option value="visits-desc">访问次数 ↓</option>
+      <option value="visits-asc">访问次数 ↑</option>
+      <option value="title-asc">标题 A-Z</option>
+      <option value="title-desc">标题 Z-A</option>
+    </select>
+  </div>
+
+  <!-- 书签列表 -->
+  <div id="bookmarkList" class="bookmark-list">
+    <!-- 书签项将通过 JavaScript 动态插入 -->
+  </div>
+
+  <!-- 加载状态 -->
+  <div id="loadingState" class="loading-state" style="display: none;">
+    <div class="spinner"></div>
+    <p>加载中...</p>
+  </div>
+
+  <!-- 空状态 -->
+  <div id="emptyState" class="empty-state" style="display: none;">
+    <p class="empty-icon">📭</p>
+    <p class="empty-message">没有找到书签</p>
+    <p class="empty-hint">尝试调整搜索条件</p>
+  </div>
+
+  <!-- 错误状态 -->
+  <div id="errorState" class="error-state" style="display: none;">
+    <p class="error-icon">⚠️</p>
+    <p class="error-message">加载失败</p>
+    <button id="retryButton" class="retry-button">重试</button>
+  </div>
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <button id="settingsButton" class="settings-button" aria-label="设置">
+      ⚙️ 设置
+    </button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

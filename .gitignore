@@ -1,0 +1,47 @@
+# 依赖和构建产物
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 编辑器和 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 打包文件
+*.zip
+*.crx
+*.pem
+
+# 临时文件
+.tmp/
+temp/
+*.tmp
+
+# 系统文件
+Thumbs.db
+desktop.ini
+
+# 测试覆盖率
+coverage/
+.nyc_output/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 开发文档（如需要保留，可以删除此行）
+# dev/
+
+# Git 相关
+.git/
+.gitattributes
